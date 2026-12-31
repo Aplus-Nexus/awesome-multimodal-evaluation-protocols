@@ -1,0 +1,86 @@
+{
+  "id": "mme",
+  "title": "MME (original perception/cognition)",
+  "summary": "A score of 1,400 is not 1,400% accuracy. The metric rewards both per-question correctness and consistent paired answers.",
+  "canonical_sources": [
+    {
+      "id": "paper",
+      "kind": "official",
+      "url": "https://arxiv.org/html/2306.13394v5",
+      "locator": "Section 2.1, 2.2; Figure 2; arXiv v5"
+    },
+    {
+      "id": "vlm523",
+      "kind": "issue",
+      "url": "https://github.com/open-compass/VLMEvalKit/issues/523",
+      "locator": "Original comparison and comments; linked PR #1424"
+    },
+    {
+      "id": "vlm1424",
+      "kind": "issue",
+      "url": "https://github.com/open-compass/VLMEvalKit/pull/1424",
+      "locator": "Proposed LLaVA conversation template change, open at checked snapshot"
+    },
+    {
+      "id": "vlmquick",
+      "kind": "implementation",
+      "url": "https://github.com/open-compass/VLMEvalKit/blob/main/docs/en/Quickstart.md",
+      "locator": "Prompt and optional judge extraction behavior"
+    }
+  ],
+  "variants": [
+    {
+      "id": "mme-original",
+      "edition": "MME original",
+      "data": "14 subtasks: 10 perception, 4 cognition; paired yes/no questions per image, same revision and subset",
+      "input": "Images and binary questions. Record resize/preprocessing, exact model chat template, system/prompt suffix, parser/judge and decoding",
+      "metric": "Subtask score = 100 × (question accuracy + image-pair joint correctness), max 200. Perception max 2,000; cognition max 800; if summed, total max 2,800 points",
+      "evaluator": "Keep image pairs intact and preserve official question lists and scorer behavior",
+      "sources": [
+        "paper"
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "status": "documented",
+      "what": "Original paper separates ordinary correctness and joint correctness of both answers. Do not replace with one global accuracy or shuffle/drop one member of a pair.",
+      "sources": [
+        "paper"
+      ]
+    },
+    {
+      "status": "reported",
+      "what": "VLMEvalKit #523 reports 1,497 vs 1,362 MME perception points for LLaVA-v1.5-7B at 027e38c and 69b7b5e. Later comments report counting-answer format problems. This is an issue report, not a controlled replication. A related proposed PR changes conversation templates; it was open when checked.",
+      "sources": [
+        "vlm523",
+        "vlm1424"
+      ]
+    },
+    {
+      "status": "documented",
+      "what": "VLMEvalKit supports model-specific prompts; its quickstart describes optional judge extraction vs exact matching. Record which path actually ran instead of assuming all scores use the same parser.",
+      "sources": [
+        "vlmquick"
+      ]
+    }
+  ],
+  "decision": "Match original benchmark revision, full paired sample coverage, metric unit and subtask scope. Distinguish total/perception/cognition; do not collapse MME-RealWorld or other MME-family datasets into the original.",
+  "trace_fields": [
+    "dataset_revision",
+    "sample_set",
+    "metric",
+    "unit",
+    "aggregation",
+    "modality",
+    "sampling",
+    "prompt",
+    "evaluator_revision",
+    "parser",
+    "generation",
+    "backend",
+    "missing_policy",
+    "pairing"
+  ],
+  "verified_on": "2026-12-30"
+}

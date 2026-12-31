@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evaluation protocol record v0.1",
+  "description": "One reviewed result condition set, not a result score. Strings are normalized identifiers agreed by the caller. Unknown values must be null.",
+  "type": "object",
+  "properties": {
+    "benchmark": {
+      "enum": [
+        "video-mme",
+        "mmmu",
+        "mme"
+      ]
+    },
+    "edition": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "dataset_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "sample_set": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "metric": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "unit": {
+      "enum": [
+        "percent",
+        "fraction",
+        "points",
+        null
+      ]
+    },
+    "aggregation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "modality": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "sampling": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "prompt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "evaluator_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "parser": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "generation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "backend": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "missing_policy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "question_type_coverage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "pairing": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "model_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "record_id",
+    "model_revision",
+    "benchmark",
+    "edition",
+    "dataset_revision",
+    "sample_set",
+    "metric",
+    "unit",
+    "aggregation",
+    "modality",
+    "sampling",
+    "prompt",
+    "evaluator_revision",
+    "parser",
+    "generation",
+    "backend",
+    "missing_policy"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "benchmark": {
+            "const": "mmmu"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "question_type_coverage"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "benchmark": {
+            "const": "mme"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "pairing"
+        ]
+      }
+    }
+  ]
+}

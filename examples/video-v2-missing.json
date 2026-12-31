@@ -1,0 +1,19 @@
+{
+  "record_id": "synthetic-missing",
+  "model_revision": "toy-model-a",
+  "benchmark": "video-mme",
+  "edition": "v2",
+  "dataset_revision": "synthetic-revision",
+  "sample_set": "synthetic-test-all",
+  "metric": "avg-accuracy",
+  "unit": "percent",
+  "aggregation": "question",
+  "modality": "frames-only",
+  "sampling": "synthetic:64-uniform-frames",
+  "prompt": "toy-prompt-v1",
+  "evaluator_revision": "toy-eval-v1",
+  "parser": null,
+  "generation": "greedy,max-new-tokens=10",
+  "backend": "toy-backend",
+  "missing_policy": "count-as-incorrect"
+}
