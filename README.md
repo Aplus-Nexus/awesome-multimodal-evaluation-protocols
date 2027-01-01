@@ -33,6 +33,8 @@ Swap the second file to try the other [examples](examples/README.md).
 
 All three comparisons exit with code 0. Use the JSON `status` to tell them apart.
 
+For a [worked group-score versus accuracy example](https://aplus-nexus.github.io/blog/posts/multimodal-benchmark-comparability.html) and a [source-only audit of Gemini Helium’s published input conditions](https://aplus-nexus.github.io/blog/posts/video-mme-v2-audio-vs-frames.html), see Jiajun Wan’s research notes.
+
 ## Protocol cards
 
 Three families, six variants and [13 original sources](#evidence). Each card explains when scores can be compared.
